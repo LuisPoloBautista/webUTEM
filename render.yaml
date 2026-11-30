@@ -2,8 +2,8 @@ services:
   - type: web
     name: portal-metricas-utem
     runtime: static
-    buildCommand: echo "Sitio estático listo"
-    staticPublishPath: .
+    buildCommand: node build.mjs
+    staticPublishPath: ./dist
     headers:
       - path: /*
         name: X-Content-Type-Options

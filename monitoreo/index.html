@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ignite · Monitoreo de accesos</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #211c37; background: #f8f7fb; --muted: #635d74; --line: #e5e0ef; --violet: #514bd2; }
+    * { box-sizing: border-box; }
+    body, h1, h2, p { margin: 0; }
+    button, input { font: inherit; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid #605be5; outline-offset: 3px; }
+    header { background: #fff; border-bottom: 1px solid var(--line); }
+    .bar, main { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem; padding-block: 1rem; }
+    .brand { display: inline-flex; align-items: center; gap: .55rem; font-weight: 800; }
+    .brand::before { content: ""; width: .9rem; height: .9rem; border-radius: .3rem; background: #f1652f; }
+    main { display: grid; gap: 1.15rem; padding-block: 1.75rem 3rem; }
+    .hero { display: grid; gap: .5rem; justify-items: start; padding: clamp(1.2rem, 4vw, 2.7rem); border-radius: 20px; background: linear-gradient(115deg, #241b47, #3b296c); color: #fff; }
+    .hero p { color: #eae4f8; }
+    .hero .eyebrow { color: #ffb79b; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; }
+    h1 { font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.1; letter-spacing: -.045em; }
+    h2 { font-size: 1.2rem; }
+    small, .muted { color: var(--muted); }
+    .badge { border-radius: 999px; background: #efecff; color: #4537a3; padding: .28rem .65rem; font-size: .8rem; font-weight: 700; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: .8rem; }
+    .card { display: grid; gap: .55rem; padding: clamp(.85rem, 3vw, 1.35rem); border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    .stat { border-top: 3px solid #605be5; }
+    .stat:nth-child(2) { border-top-color: #f1652f; }
+    .stat strong { font-size: clamp(1.3rem, 4vw, 2rem); line-height: 1.15; color: var(--violet); }
+    .actions { display: flex; align-items: end; flex-wrap: wrap; gap: .8rem; }
+    .actions label, .search { display: grid; gap: .25rem; font-size: .88rem; font-weight: 700; }
+    input[type="search"] { padding: .55rem .7rem; border: 1px solid #c7c0db; border-radius: 8px; max-width: 100%; }
+    input[type="file"] { max-width: 100%; }
+    input::file-selector-button, button { border: 1px solid #c7c0db; border-radius: 8px; background: #fff; padding: .45rem .65rem; color: #211c37; cursor: pointer; }
+    input::file-selector-button { margin-inline-end: .6rem; }
+    button:disabled { opacity: .5; cursor: default; }
+    summary { width: max-content; max-width: 100%; color: var(--violet); cursor: pointer; font-weight: 700; font-size: .9rem; }
+    pre { padding: .75rem; background: #f3effd; border-radius: 8px; overflow-wrap: anywhere; white-space: pre-wrap; font-size: .78rem; }
+    .scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: .65rem .55rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+    th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+    .empty { padding: .85rem; border-radius: 8px; background: #f8f7fb; }
+    #message:empty { display: none; }
+    #message[data-error="true"] { color: #9e2e26; }
+  </style>
+</head>
+<body>
+  <header><div class="bar"><span class="brand">Ignite · Portal de clientes</span><span class="badge">Uso interno</span></div></header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow">Registro de actividad</p>
+      <h1 id="title">Monitoreo de accesos</h1>
+      <p>Consulta quién ingresó, a qué institución y en qué momento.</p>
+    </section>
+    <section class="stats" aria-label="Resumen del registro">
+      <div class="card stat"><span>Accesos registrados</span><strong id="total">0</strong></div>
+      <div class="card stat"><span>Usuarios únicos</span><strong id="users">0</strong></div>
+      <div class="card stat"><span>Último acceso</span><strong id="latest">—</strong></div>
+    </section>
+    <section class="card" aria-labelledby="source">
+      <h2 id="source">Cargar registro</h2>
+      <p class="muted">Importa un archivo JSON con accesos del portal. El archivo se lee en este navegador.</p>
+      <div class="actions">
+        <label>Archivo de accesos <input id="file" type="file" accept=".json,application/json"></label>
+        <button id="clear" type="button" disabled>Limpiar registro</button>
+      </div>
+      <p id="message" role="status"></p>
+      <details>
+        <summary>Ver formato del JSON</summary>
+        <pre>[
+  {
+    "nombre": "Persona de ejemplo",
+    "correo": "usuario@example.org",
+    "institucion": "UTEM",
+    "fecha": "2026-11-26T10:30:00-06:00"
+  }
+]</pre>
+      </details>
+    </section>
+    <section class="card" aria-labelledby="events">
+      <div class="actions">
+        <h2 id="events">Historial de accesos</h2>
+        <label class="search">Filtrar registros <input id="filter" type="search" placeholder="Nombre, correo o institución"></label>
+      </div>
+      <div id="table-wrap" class="scroll" hidden>
+        <table>
+          <thead><tr><th scope="col">Nombre</th><th scope="col">Correo</th><th scope="col">Institución</th><th scope="col">Fecha y hora local</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="empty muted">Carga un registro para ver los accesos.</p>
+    </section>
+  </main>
+  <script>
+    const get = (id) => document.getElementById(id);
+    const formatter = new Intl.DateTimeFormat("es-MX", { dateStyle: "short", timeStyle: "short" });
+    const count = new Intl.NumberFormat("es-MX");
+    const file = get("file");
+    const clear = get("clear");
+    const filter = get("filter");
+    let records = [];
+    let importVersion = 0;
+
+    function parseRecords(text) {
+      const data = JSON.parse(text.replace(/^\uFEFF/, ""));
+      if (!Array.isArray(data)) throw new Error("El archivo debe contener una lista de accesos.");
+      return data.map((event, index) => {
+        const { nombre = "", correo, institucion, fecha } = event ?? {};
+        const timestamp = Date.parse(fecha);
+        if (typeof nombre !== "string" || typeof correo !== "string" || !correo.trim() ||
+            typeof institucion !== "string" || !institucion.trim() || typeof fecha !== "string" ||
+            !/^\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]\d{2}:\d{2})$/i.test(fecha) || !Number.isFinite(timestamp)) {
+          throw new Error(`Revisa el correo, la institución y la fecha ISO con zona horaria del registro ${index + 1}.`);
+        }
+        return { nombre: nombre.trim(), correo: correo.trim().toLowerCase(), institucion: institucion.trim(), timestamp };
+      }).sort((a, b) => b.timestamp - a.timestamp);
+    }
+
+    function render() {
+      get("total").textContent = count.format(records.length);
+      get("users").textContent = count.format(new Set(records.map(({ correo }) => correo)).size);
+      get("latest").textContent = records.length ? formatter.format(records[0].timestamp) : "—";
+      clear.disabled = records.length === 0;
+      const query = filter.value.trim().toLowerCase();
+      const filtered = records.filter(({ nombre, correo, institucion }) =>
+        [nombre, correo, institucion].some((field) => field.toLowerCase().includes(query)));
+      const rows = document.createDocumentFragment();
+      for (const event of filtered) {
+        const row = document.createElement("tr");
+        for (const value of [event.nombre || "—", event.correo, event.institucion, formatter.format(event.timestamp)]) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          row.append(cell);
+        }
+        rows.append(row);
+      }
+      get("rows").replaceChildren(rows);
+      get("table-wrap").hidden = filtered.length === 0;
+      get("empty").hidden = filtered.length > 0;
+      get("empty").textContent = records.length ? "No hay coincidencias para ese filtro." : "No hay accesos cargados.";
+    }
+
+    function announce(text, isError = false) {
+      get("message").textContent = text;
+      get("message").dataset.error = String(isError);
+    }
+
+    file.addEventListener("change", async () => {
+      const input = file.files[0];
+      if (!input) return;
+      const version = ++importVersion;
+      try {
+        const text = await input.text();
+        if (version !== importVersion) return;
+        records = parseRecords(text);
+        filter.value = "";
+        render();
+        announce(`Archivo cargado. Accesos: ${count.format(records.length)}.`);
+      } catch (error) {
+        if (version !== importVersion) return;
+        announce(error instanceof SyntaxError ? "El archivo no es un JSON válido." : error.message, true);
+      } finally {
+        if (version === importVersion) file.value = "";
+      }
+    });
+    clear.addEventListener("click", () => {
+      importVersion++;
+      file.value = "";
+      records = [];
+      filter.value = "";
+      render();
+      announce("Registro eliminado de esta vista.");
+    });
+    filter.addEventListener("input", render);
+  </script>
+</body>
+</html>

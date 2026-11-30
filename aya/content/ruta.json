@@ -1,0 +1,104 @@
+[
+  {
+    "id": "meta",
+    "semester": "Primer semestre",
+    "title": "Salud de los metadatos",
+    "description": "Revisamos títulos, autores, materias y colecciones para que cada registro esté completo y bien descrito. Es la base: sin metadatos sanos no hay conexión posible.",
+    "related": [
+      "koha",
+      "cris",
+      "panel",
+      "carga",
+      "std"
+    ]
+  },
+  {
+    "id": "koha",
+    "semester": "Primer y segundo semestre",
+    "title": "DSpace y Koha conectados",
+    "description": "Lo que se publica en el repositorio se refleja en el catálogo, sin doble trabajo para el equipo del CEDI.",
+    "related": [
+      "meta",
+      "eds",
+      "panel",
+      "std"
+    ]
+  },
+  {
+    "id": "eds",
+    "semester": "Primer semestre",
+    "title": "Un descubrimiento que se encuentra",
+    "description": "Buscador EDS visible en el sitio del CEDI y enlaces desde el catálogo y la Biblioteca Digital, para que más personas lleguen a los recursos.",
+    "related": [
+      "koha",
+      "panel"
+    ]
+  },
+  {
+    "id": "panel",
+    "semester": "Del primer al segundo semestre",
+    "title": "Un panel con todas sus plataformas",
+    "description": "Repositorio, catálogo y descubrimiento en una sola vista: qué se busca, qué no se encuentra, de dónde llegan los usuarios y qué recursos se usan más. Con comparación entre periodos y reportes descargables.",
+    "related": [
+      "meta",
+      "koha",
+      "eds",
+      "sitio",
+      "cris"
+    ]
+  },
+  {
+    "id": "std",
+    "semester": "Desde el segundo trimestre",
+    "title": "Estándares para interoperar",
+    "description": "Adoptamos, por prioridad, los estándares que abren la puerta a las redes: Dublin Core y directrices OpenAIRE y LA Referencia para la cosecha OAI-PMH, vocabularios COAR e identificadores ORCID y ROR. Los esenciales primero.",
+    "related": [
+      "meta",
+      "cris",
+      "koha"
+    ]
+  },
+  {
+    "id": "cris",
+    "semester": "Segundo semestre",
+    "title": "Un repositorio que conecta el conocimiento",
+    "description": "Nueva versión y evolución hacia un modelo CRIS que une documentos, autores, proyectos y territorios, con estándares como CERIF. Si lo necesitan, nuestro equipo de expertos lo hace por ustedes.",
+    "related": [
+      "meta",
+      "std",
+      "panel"
+    ]
+  },
+  {
+    "id": "sitio",
+    "semester": "Todo el año · 3 etapas",
+    "title": "Su espacio como cliente Ignite",
+    "description": "El lugar donde el sistema integrado se vuelve decisión: un sitio exclusivo del AyA con sus plataformas, estadísticas, calendario y actas. Crece en tres etapas: seguimiento, panel general e inteligencia institucional.",
+    "related": [
+      "panel",
+      "club",
+      "carga"
+    ]
+  },
+  {
+    "id": "club",
+    "semester": "Todo el año",
+    "title": "Club de Miembros Ignite",
+    "description": "La comunidad que reúne a todos los clientes Ignite: encuentros con expertos, formación para el equipo y experiencias como Mentes Saludables. Aprendemos juntos mientras construimos.",
+    "related": [
+      "sitio",
+      "carga"
+    ]
+  },
+  {
+    "id": "carga",
+    "semester": "Todo el año",
+    "title": "Acompañamiento en la publicación",
+    "description": "Soporte Ignite acompaña la carga de documentos con un calendario y retroalimentación periódica, para que el repositorio crezca de forma constante.",
+    "related": [
+      "meta",
+      "sitio",
+      "club"
+    ]
+  }
+]

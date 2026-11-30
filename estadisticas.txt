@@ -1,5 +1,33 @@
+**************links UTEM**************
+
 https://catalogobiblioteca.utem.cl/metricas/login
 
 https://sibutemdig.utem.cl/monitor-estadisticas/
 
-https://dashboard-myloft.igniteonline.la/instituciones/
+https://dashboard-myloft.igniteonline.la/login
+
+
+**************LINK AYA**************
+
+koha
+
+staff 
+https://admin-aya.igniteonline.la/
+
+opac 
+https://kohaaya.igniteonline.la/
+
+
+
+dspace 
+https://dspaceaya.igniteonline.la/
+
+métricas dspace 
+https://dspaceaya.igniteonline.la/estadisticas/
+
+
+métricas koha
+https://kohaaya.igniteonline.la/metricas/
+
+
+
